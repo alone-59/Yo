@@ -1,0 +1,48 @@
+-- Simple Enemy AI Shooting Logic
+
+local enemy = { position = 0, attackRange = 15, cooldown = 1.0, lastShotTime = 0 }
+local player = { position = 10, isAlive = true }
+
+-- Simulated function to check if the path is clear (Raycasting)
+function HasLineOfSight(startPos, endPos)
+    -- In a real engine, this checks for walls between startPos and endPos
+    local obstacleInWay = false 
+    return not obstacleInWay
+end
+
+-- Simulated function to fire a projectile
+function FireWeapon()
+    print("AI status: Target acquired. Weapon fired!")
+end
+
+-- Main AI logic loop running every frame
+function UpdateAI(currentTime)
+    if not player.isAlive then return end
+
+    -- 1. Calculate distance to the player
+    local distance = math.abs(player.position - enemy.position)
+
+    -- 2. Check if player is within range and visible
+    if distance <= enemy.attackRange and HasLineOfSight(enemy.position, player.position) then
+        
+        -- 3. Check weapon cooldown timer
+        if currentTime - enemy.lastShotTime >= enemy.cooldown then
+            FireWeapon()
+            enemy.lastShotTime = currentTime -- Reset cooldown timer
+        else
+            print("AI status: Aiming... Weapon reloading.")
+        end
+    else
+        print("AI status: Patrolling... No target in sight.")
+    end
+end
+
+-- Simulating the game loop over 2 seconds
+print("--- Frame 1 ---")
+UpdateAI(0.0)
+
+print("\n--- Frame 2 (Too fast, weapon reloading) ---")
+UpdateAI(0.5)
+
+print("\n--- Frame 3 (Cooldown finished) ---")
+UpdateAI(1.1)
